@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quanta: A calculator for everything</title>
+<meta name="description" content="Quanta is a free Android calculator with a scientific mode, every unit converter, daily currency rates and tools for science students.">
+<link rel="canonical" href="https://getquantaapp.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getquantaapp.netlify.app/">
+<meta property="og:title" content="Quanta: A calculator for everything">
+<meta property="og:description" content="A free Android calculator with a scientific mode, every unit converter and tools for science students.">
+<meta property="og:image" content="https://getquantaapp.netlify.app/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+// The moving story needs WebGL and a visitor who is fine with motion. Everyone else gets the plain page.
+try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('live'); } catch {}
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#get">Skip to download</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top glass">
+  <a class="brand" href="#hero"><img src="img/logo.svg" alt="" width="28" height="28">Quanta</a>
+  <nav aria-label="Page sections"><a href="#graph">Graphs</a><a href="#elements">Science</a><a href="#units">Units</a><a href="#phone">Try it</a></nav>
+  <div class="gets"><a class="cta" href="#get">Get Quanta</a></div>
+</header>
+<main>
+  <section id="hero" class="scene">
+    <div class="words">
+      <h1>A calculator for <em>everything.</em></h1>
+      <p>Everyday sums, science homework and every unit you’ll meet, in one free app.</p>
+      <p class="acts"><a class="cta big" href="https://github.com/bala-t31/Quanta/releases/latest/download/Quanta.apk">Download Quanta</a><span>Free. Android 8 or later.</span></p>
+    </div>
+  </section>
+  <section id="graph" class="scene">
+    <div class="words"><h2>Type it. <em>See it.</em></h2><p>Plot up to three functions, pinch to zoom, and tap a curve to read any point.</p><div id="fns" class="pick live-only" role="group" aria-label="Function to plot"></div></div>
+  </section>
+  <section id="elements" class="scene">
+    <div class="words"><h2>118 elements, <em>one tap away.</em></h2><p class="tip live-only">Tap a light to see which one it is.</p></div>
+    <div id="el" class="chip glass live-only"><span></span><b></b></div>
+  </section>
+  <section id="units" class="scene">
+    <div class="words"><h2>Bigha, tola, lakh. <em>It knows them all.</em></h2><p>Every unit at once, and currency rates that update daily and still work offline.</p></div>
+    <div class="panel glass live-only"><label>Amount<input id="amt" type="text" inputmode="decimal" value="1" autocomplete="off"></label><div id="us" class="pick" role="group" aria-label="Unit"></div><dl id="res" aria-live="polite"></dl></div>
+  </section>
+  <section id="phone" class="scene">
+    <div class="words"><h2>Go on, <em>press something.</em></h2><div id="list" role="tablist" aria-label="Examples"></div><p id="line"></p></div>
+    <div id="device" role="tabpanel"></div>
+  </section>
+  <section id="get" class="scene">
+    <div class="words"><h2>Free. No ads. <em>No account.</em></h2><p>Your history stays on your phone.</p>
+      <p class="acts"><span class="one"><a class="cta big" href="https://github.com/bala-t31/Quanta/releases/latest/download/Quanta.apk">Download Quanta</a><span>Android 8 or later</span></span></p>
+    </div>
+  </section>
+</main>
+<div id="run" aria-hidden="true"></div>
+<footer class="after">
+  <h2>What’s inside</h2>
+  <ul class="cards">
+    <li><b>For science students</b><p>Equations, 44 formulas you can solve for any letter, molar mass, constants, matrices, vectors, calculus, statistics, pH and log tables.</p></li>
+    <li><b>For every day</b><p>GST, discounts, EMI, SIP and FD, bill splitting, age, dates, BMI, and any amount written out in words for a cheque.</p></li>
+    <li><b>Answers that stay exact</b><p>0.1 + 0.2 is 0.3, and 1 ÷ 3 can stay a fraction. Every answer is saved in a history you can search.</p></li>
+  </ul>
+  <div class="ask">
+    <details><summary>How do I install it?</summary><p>Download the file on your phone, open it, and allow your browser to install apps when Android asks. After that, Quanta tells you when a new version is out and updates itself when you say yes.</p></details>
+    <details><summary>When does Quanta go online?</summary><p>To fetch currency rates and to check GitHub for updates. Everything else works without internet. There are no ads and no tracking.</p></details>
+    <details><summary>Are the currency rates what my bank will give me?</summary><p>Not exactly. They are mid-market rates that update once a day. Banks and cards usually add their own margin.</p></details>
+  </div>
+  <div class="fine">
+    <p class="maker"><img src="developer.webp" alt="" width="44" height="44" loading="lazy"><span>Made by Tanmoy. Found a bug or have an idea? <a href="https://www.instagram.com/bala_t31/">Tell me on Instagram</a>.</span></p>
+    <p class="flinks"><a href="https://github.com/bala-t31/Quanta">GitHub</a><a href="https://github.com/bala-t31/Quanta/releases/latest">What’s new</a><a href="https://getfluxapp.netlify.app">Flux, my data app</a><a href="https://getaeroapp.netlify.app">Aero, my weather app</a><a href="https://getvolta.netlify.app">Volta, my battery app</a></p>
+    <p>Rates by <a href="https://www.exchangerate-api.com">Exchange Rate API</a>. Bigha and katha follow the West Bengal and Bangladesh sizes; other states differ.</p>
+  </div>
+</footer>
+</body>
+</html>
