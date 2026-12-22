@@ -21,6 +21,6 @@ jobs:
           chmod +x gradlew
           set -o pipefail
           ./gradlew testDebugUnitTest assembleDebug assembleRelease --stacktrace 2>&1 | tee build.log || {
-            grep -E '^e: |error:|What went wrong|FAILED|expected:' -A3 build.log | head -60 | while IFS= read -r line; do echo "::error::$line"; done
+            grep -E '^e: |error:|What went wrong|FAILED|expected:|expected <|Exception|Error at' -A3 build.log | head -60 | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           }

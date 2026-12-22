@@ -144,9 +144,10 @@ sealed class Num {
     companion object {
         val MC = MathContext(40, RoundingMode.HALF_EVEN)
         private const val MAX_BITS = 6000
-        val ZERO: Num = Rat.of(0)
-        val ONE: Num = Rat.of(1)
-        val HUNDRED: Num = Rat.of(100)
+        // Lazy: Rat extends Num, so building one while Num itself is loading would crash.
+        val ZERO: Num by lazy { Rat.of(0) }
+        val ONE: Num by lazy { Rat.of(1) }
+        val HUNDRED: Num by lazy { Rat.of(100) }
 
         /** Parses a plain decimal literal such as "12.5", ".5", "3E−4". */
         fun parse(s: String): Num {
