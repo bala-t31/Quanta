@@ -26,5 +26,5 @@ export function evaluate(tokens) {
 }
 /** 1234567 → 12,34,567 */
 export const group = s => { const m = s.match(/^(−?)(\d+)(.*)$/); if (!m || m[2].length < 4) return s; return m[1] + m[2].slice(0, -3).replace(/\B(?=(\d{2})+$)/g, ',') + ',' + m[2].slice(-3) + m[3]; };
-export const show = x => { const v = val(x); if (!v) return '0'; const a = Math.abs(v); if (a >= 1e15 || a < 1e-7) { const [m, e] = v.toExponential(8).split('e'); return `${+m}×10<sup>${+e}</sup>`.replaceAll('-', '−'); } return group(Number(v.toPrecision(12)).toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 14 }).replace('-', '−')); };
+export const show = x => { const v = val(x); if (!v) return '0'; const a = Math.abs(v); if (a >= 1e15 || a < 1e-6) { const [m, e] = v.toExponential(8).split('e'); return `${+m}×10<sup>${+e}</sup>`.replaceAll('-', '−'); } return group(Number(v.toPrecision(12)).toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 14 }).replace('-', '−')); };
 export const fraction = x => 'v' in x || x.d === 1n || x.d > 99999n ? null : [String(x.n).replace('-', '−'), String(x.d)];

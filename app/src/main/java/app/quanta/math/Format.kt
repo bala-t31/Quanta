@@ -43,8 +43,8 @@ object Format {
     fun decimal(value: BigDecimal, o: FormatOptions = FormatOptions()): String {
         if (value.signum() == 0) return "0"
         val a = value.abs()
-        val sci = a >= BigDecimal("1E15") || (a < BigDecimal("1E-7") && o.decimals < 0) ||
-            (o.decimals >= 0 && a < BigDecimal.ONE.movePointLeft(o.decimals) && a < BigDecimal("1E-7"))
+        val sci = a >= BigDecimal("1E15") || (a < BigDecimal("1E-6") && o.decimals < 0) ||
+            (o.decimals >= 0 && a < BigDecimal.ONE.movePointLeft(o.decimals) && a < BigDecimal("1E-6"))
         val text = if (sci) {
             scientific(value, if (o.decimals >= 0) o.decimals + 1 else minOf(o.sig, 12))
         } else {

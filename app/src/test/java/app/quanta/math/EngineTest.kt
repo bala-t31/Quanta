@@ -25,7 +25,7 @@ class EngineTest {
         assertEquals("6", ev("3x"))
         assertEquals("6", ev("Ans+1"))
         assertEquals("5", ev("(2+3"))
-        assertEquals("35", ev("4²+3³"))
+        assertEquals("43", ev("4²+3³"))
         assertEquals("0.5", ev("2^(−1)"))
     }
 
