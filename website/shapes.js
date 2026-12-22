@@ -23,7 +23,7 @@ const table = (n, asp) => { const M = symbols(), big = n > 2e4 ? 1 : .8; return 
 const ring = (n, asp, r, sq, glow = .8) => make(n, (i, f) => { if (f > .82) return dust(asp); const a = R() * 6.283, k = Math.floor(R() * 3), w = r + k * .55 + gauss() * .09; return [Math.cos(a) * w, Math.sin(a) * w * sq, Math.sin(a + k * 2.1) * .35, .03 + R() * .04, ...[GOLD, ORANGE, RED][k].map(v => v * glow), 0]; });
 
 export function buildShapes(n, W, H, fn) {
-  const asp = W / H, tall = asp < .95, half = 5 * asp, at = (w, y = tall ? 1.75 : 0) => [tall ? 0 : half * .44, y, 0, Math.min(tall ? half * 1.76 / w : half * .98 / w, 1)], S = {
+  const asp = W / H, tall = asp < .95, half = 5 * asp, at = (w, y = tall ? 1.75 : 0) => [tall ? 0 : half * .44, y, 0, tall ? Math.min(half * 1.76 / w, .6) : Math.min(half * .98 / w, 1)], S = {
     hero: { mode: 0, data: operators(n, asp), rot: [.08, 0], sway: .32, off: at(8.4) }, graph: { mode: 3, data: curve(n, asp, tall, fn), rot: [0, 0], sway: .1, off: at(tall ? 8 : 8.6) },
     elements: { mode: 4, data: table(n, asp), rot: [tall ? 0 : -.12, 0], sway: tall ? 0 : .06, off: [0, tall ? 1.5 : 1.25, 0, Math.min(half * 1.9 / 11.2, tall ? 1 : 1.12)] },
     units: { mode: 0, data: rupee(n, asp), rot: [.06, 0], sway: .45, off: tall ? [0, H < 700 ? 2.55 : 2.35, 0, H < 700 ? .33 : .44] : [0, .95, 0, .68] },
