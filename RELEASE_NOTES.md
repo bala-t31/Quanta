@@ -1,0 +1,3 @@
+- First release of Quanta: a basic and a scientific calculator in one
+- Every unit converter, plus currency rates that update daily and work offline
+- Tools for science students: equations, graphs, formulas, periodic table, molar mass and more
