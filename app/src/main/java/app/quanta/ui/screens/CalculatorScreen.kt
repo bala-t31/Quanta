@@ -229,6 +229,7 @@ fun CalculatorScreen(container: AppContainer, settings: AppSettings, onConstants
     val insets = WindowInsets.systemBars.asPaddingValues()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val isLandscape = maxWidth > maxHeight
+        val screenHeight = maxHeight
         val angle = angleKey(settings.degrees)
         Column(
             Modifier
@@ -258,9 +259,9 @@ fun CalculatorScreen(container: AppContainer, settings: AppSettings, onConstants
                 else -> BASIC
             }
             val keyHeight = when {
-                isLandscape -> ((maxHeight - insets.calculateTopPadding() - 88.dp - 90.dp) / 4).coerceIn(36.dp, 56.dp)
-                settings.scientific -> ((maxHeight * 0.5f) / 7).coerceIn(42.dp, 60.dp)
-                else -> ((maxHeight * 0.48f) / 5).coerceIn(54.dp, 82.dp)
+                isLandscape -> ((screenHeight - insets.calculateTopPadding() - 88.dp - 90.dp) / 4).coerceIn(36.dp, 56.dp)
+                settings.scientific -> ((screenHeight * 0.5f) / 7).coerceIn(42.dp, 60.dp)
+                else -> ((screenHeight * 0.48f) / 5).coerceIn(54.dp, 82.dp)
             }
             Keypad(rows, state.second, keyHeight, small = sci) { run(it) }
         }
